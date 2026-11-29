@@ -1,15 +1,15 @@
-name = "Newb Classic"
-version = [0, 16, 57]
+name = "Newb X Valorant"
+version = [1, 0, 0]
 min_supported_mc_version = [1, 26, 60]
 description = '''
 §c%w
-§7- An enchanced vanilla shader for Minecraft!
+§7- Dark cinematic visuals with clean water and glowing ores
 %v
-§3https://newb-shader.devendrn.com/
+§3Custom Newb X source variant
 ''' # %w = patch warning, %v = version
-authors = ["devendrn"]
+authors = ["HyperTechnoZ131,devendrn"]
 url = "https://newb-shader.devendrn.com/"
-uuid = "95f774cf-4afa-73e7-a21a-72146307b1d2" # Use https://www.uuidgenerator.net/version4
+uuid = "b0d2c2a8-5876-4931-9218-8f675d7a2c41" # Use https://www.uuidgenerator.net/version4
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk","Sky", "Stars", "SunMoon", "Weather"]
 
 [info] 
@@ -23,6 +23,7 @@ You can compile the shader from source and distribute the result under your own 
 Contact (Discord Server): https://discord.gg/newb-community-844591537430069279
 ''' # %a = authors
 credits = '''
+Based on Newb X Legacy by devendrn and contributors.
 '''
 
 # subpacks are arranged in left to right order
@@ -76,12 +77,12 @@ description = '''
 No wave effects
 '''
 
-#[[subpack]]
-#define = "LITE"
-#materials = ["Sky", "RenderChunk", "Actor", "ActorGlint", "EndSky", "Clouds", "SunMoon", "Weather", "ItemInHandTextured", "ItemInHandColor", "ItemInHandColorGlint", "Stars"]
-#description = '''
-#Many effects disabled. A bit lighter!
-#'''
+[[subpack]]
+define = "LITE"
+materials = ["Sky", "RenderChunk", "Actor", "ActorGlint", "EndSky", "Clouds", "SunMoon", "Weather", "ItemInHandTextured", "ItemInHandColor", "ItemInHandColorGlint", "Stars"]
+description = '''
+Many effects disabled. A bit lighter!
+'''
 
 [[subpack]]
 define = "DEFAULT"
