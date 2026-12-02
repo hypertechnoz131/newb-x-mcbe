@@ -31,7 +31,7 @@
 #define NL_TONEMAP_TYPE 4              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES
 #define NL_GAMMA 1.15                  // 0.3 low ~ 2.0 high
 #define NL_EXPOSURE 1.9              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 0.9             // [toggle] 0.0 grayscale ~ 4.0 super saturated
+#define NL_SATURATION 1.8             // [toggle] 0.0 grayscale ~ 4.0 super saturated
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
@@ -49,7 +49,7 @@
 #define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.80,0.47)
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.00,0.91,0.38)
 #define NL_NOON_SUNLIGHT_COL   vec3(1.15, 1.15, 1.15)
 #define NL_NIGHT_MOONLIGHT_COL vec3(0.03,0.07,0.25)
 
@@ -69,25 +69,25 @@
 #define NL_BLOCK_CLOUD_LIGHT_COL vec3(1.15, 1.22, 1.32)
 #define NL_BLOCK_CLOUD_SHADE_COL vec3(0.8, 0.9, 1.0)
 /* Sky */
-#define NL_SKY_VOID_FACTOR     0.5
-#define NL_SKY_VOID_DARKNESS   0.3
+#define NL_SKY_VOID_FACTOR     0.0
+#define NL_SKY_VOID_DARKNESS   0.0
 #define NL_SKY_RAIN_MIX_FACTOR 0.9
 
 /* Sky colors - zenith=top, horizon=bottom */
-#define NL_DAWN_ZENITH_COL   vec3(0.08,0.22,0.55)
-#define NL_DAWN_HORIZON_COL  vec3(1.8,0.45,0.12)
-#define NL_DAWN_EDGE_COL     vec3(0.14,0.55,1.00)
-#define NL_DAY_ZENITH_COL    vec3(0.48,0.62,0.94)
-#define NL_DAY_HORIZON_COL   vec3(0.48,0.62,0.94)
-#define NL_DAY_EDGE_COL      vec3(0.48,0.62,0.94)
+#define NL_DAWN_ZENITH_COL   vec3(0.12,0.38,1.00)
+#define NL_DAWN_HORIZON_COL  vec3(0.12,0.38,1.00)
+#define NL_DAWN_EDGE_COL     vec3(0.12,0.38,1.00)
+#define NL_DAY_ZENITH_COL    vec3(0.12,0.38,1.00)
+#define NL_DAY_HORIZON_COL   vec3(0.12,0.38,1.00)
+#define NL_DAY_EDGE_COL      vec3(0.12,0.38,1.00)
 #define NL_NIGHT_ZENITH_COL  vec3(0.008,0.048,0.08)
 #define NL_NIGHT_HORIZON_COL vec3(0.02,0.06,0.1)
 #define NL_NIGHT_EDGE_COL    vec3(0.04,0.08,0.1)
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
-#define NL_RAIN_HORIZON_COL  vec3(0.6,0.6,0.6)
+#define NL_RAIN_HORIZON_COL  vec3(0.6,0.6,0.7)
 
 #define NL_END_ZENITH_COL    vec3(0.045,0.006,0.16)
-#define NL_END_HORIZON_COL   vec3(0.34,0.018,0.62)
+#define NL_END_HORIZON_COL   vec3(0.57,0.008,0.71)
 
 
 /* Rainbow */
@@ -96,7 +96,7 @@
 #define NL_RAINBOW_RAIN  0.4 // 0.3 subtle ~ 1.0 bright during rain weather
 
 /* Ore glow intensity */
-#define NL_GLOW_TEX 3.2           // 0.4 weak ~ 8.0 bright
+#define NL_GLOW_TEX 2.7           // 0.4 weak ~ 8.0 bright
 #define NL_GLOW_SHIMMER 0.8       // [toggle] 0.1 subtle ~ 1.0 100% shimmer
 #define NL_GLOW_SHIMMER_SPEED 0.9 // 0.5 slow - 2.0 fast
 //#define NL_GLOW_LEAK 0.6        // [toggle] 0.08 subtle ~ 1.0 100% brightness of NL_GLOW_TEX
@@ -109,16 +109,16 @@
 #define NL_WAVE_RANGE 13.0     // 6.0 upto 6 blocks ~ 32.0 upto 32 blocks away (slower)
 
 /* Water */
-#define NL_WATER_TRANSPARENCY 0.66 // 0.0 transparent ~ 1.0 normal
+#define NL_WATER_TRANSPARENCY 0.76 // 0.0 transparent ~ 1.0 normal
 #define NL_WATER_BUMP 0.09        // 0.001 plain ~ 0.2 bumpy water
-#define NL_WATER_WAVE_SPEED  0.6  // 0.2 calm ~ 2.0 turbulent
+#define NL_WATER_WAVE_SPEED  0.3  // 0.2 calm ~ 2.0 turbulent
 #define NL_WATER_TEX_OPACITY 0.16  // 0.0 plain water ~ 1.0 vanilla water texture
 #define NL_WATER_WAVE             // [toggle] wave effect
 //#define NL_WATER_REFL_MASK      // [toggle] fake water reflection mask
 #define NL_WATER_TINT vec3(0.36,0.72,0.82)
 
 /* Underwater */
-#define NL_UNDERWATER_BRIGHTNESS 0.8         // 0.0 dark ~ 3.0 bright
+#define NL_UNDERWATER_BRIGHTNESS 1.2         // 0.0 dark ~ 3.0 bright
 #define NL_CAUSTIC_INTENSITY 1.9             // 0.5 weak ~ 5.0 bright
 #define NL_UNDERWATER_WAVE 0.08               // [toggle] 0.02 subtle ~ 0.6 trippy
 #define NL_UNDERWATER_STREAKS 1.0            // [toggle] 0.8 subtle - 2.0 bright streaks from top
@@ -128,7 +128,7 @@
 #define NL_CLOUD_TYPE 2 // 0:vanilla, 1:soft, 2:rounded, 3:realistic
 
 /* Vanilla cloud settings - make sure to remove clouds.png when using this */
-#define NL_CLOUD0_THICKNESS 1.7      // 0.5 slim ~ 8.0 fat
+#define NL_CLOUD0_THICKNESS 1.2      // 0.5 slim ~ 8.0 fat
 #define NL_CLOUD0_RAIN_THICKNESS 4.0 // 0.5 slim ~ 8.0 fat
 #define NL_CLOUD0_OPACITY 0.9        // 0.0 invisible ~ 1.0 opaque
 #define NL_CLOUD0_MULTILAYER         // [toggle] extra cloud layer
@@ -140,13 +140,13 @@
 #define NL_CLOUD1_DENSITY 0.54             // 0.1 less clouds ~ 0.8 more clouds
 #define NL_CLOUD1_OPACITY 0.9              // 0.0 invisible ~ 1.0 opaque
 /* Rounded cloud settings */
-#define NL_CLOUD2_THICKNESS 1.2            // 0.5 slim ~ 5.0 fat
+#define NL_CLOUD2_THICKNESS 0.7            // 0.5 slim ~ 5.0 fat
 #define NL_CLOUD2_RAIN_THICKNESS 2.3       // 0.5 slim ~ 5.0 fat
 #define NL_CLOUD2_STEPS 5                  // 3 low quality ~ 16 high quality
 #define NL_CLOUD2_SCALE vec2(0.033, 0.033) // 0.003 large ~ 0.3 tiny
-#define NL_CLOUD2_SHAPE vec2(0.7, 0.5)     // 0.0 round ~ 1.0 box vec2(horizontal shape, vertical shape)
-#define NL_CLOUD2_DENSITY 37.0             // 1.0 blurry ~ 100.0 sharp
-#define NL_CLOUD2_VELOCITY 0.8             // 0.0 static ~ 4.0 very fast
+#define NL_CLOUD2_SHAPE vec2(0.9, 0.8)     // 0.0 round ~ 1.0 box vec2(horizontal shape, vertical shape)
+#define NL_CLOUD2_DENSITY 78.0             // 1.0 blurry ~ 100.0 sharp
+#define NL_CLOUD2_VELOCITY 0.5             // 0.0 static ~ 4.0 very fast
 //#define NL_CLOUD2_LAYER2                      // [toggle] extra cloud layer
 #define NL_CLOUD2_LAYER2_OFFSET 143.0           // 30.0 near ~ 300.0 very high
 #define NL_CLOUD2_LAYER2_THICKNESS 2.5          // 0.7 slim ~ 5.0 fat
@@ -160,14 +160,14 @@
 /* Realistic cloud settings */
 #define NL_CLOUD3_SCALE vec2(0.03, 0.03) // 0.003 large ~ 1.0 tiny
 #define NL_CLOUD3_SPEED 0.005            // 0.0 static ~ 4.0 fast moving
-#define NL_CLOUD3_SHADOW 0.9             // 0.1 subtle ~ 1.0 dark
-#define NL_CLOUD3_SHADOW_OFFSET 0.3      // 0.05 minimal ~ 1.0 large
+#define NL_CLOUD3_SHADOW 0.5             // 0.1 subtle ~ 1.0 dark
+#define NL_CLOUD3_SHADOW_OFFSET 0.2      // 0.05 minimal ~ 1.0 large
 
 /* Aurora settings */
 #define NL_AURORA 1.2           // [toggle] 0.4 dim ~ 4.0 very bright
 #define NL_AURORA_VELOCITY 0.03 // 0.0 static ~ 0.3 very fast
 #define NL_AURORA_SCALE 0.04    // 0.002 large ~ 0.4 tiny
-#define NL_AURORA_WIDTH 0.18    // 0.04 thin line ~ 0.4 thick lines
+#define NL_AURORA_WIDTH 0.14    // 0.04 thin line ~ 0.4 thick lines
 #define NL_AURORA_COL1 vec3(0.1,1.0,0.0)
 #define NL_AURORA_COL2 vec3(0.1,0.0,1.0)
 
@@ -198,10 +198,10 @@
 #define NL_MOON_TILT       32.0 // 0.0 no tilt ~ 90.0 tilt of 90 degrees
 
 /* Fake godrays during sunrise/sunset */
-#define NL_GODRAY 0.6 // [toggle] 0.1 subtle ~ 0.8 strong
+//#define NL_GODRAY 0.6 // [toggle] 0.1 subtle ~ 0.8 strong
 
 /* Sky reflection */
-#define NL_GROUND_REFL 0.6       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
+//#define NL_GROUND_REFL 0.6       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
 #define NL_GROUND_RAIN_WETNESS 1.0 // 0.0 no wetness ~ 1.0 fully wet blocks when raining
 #define NL_GROUND_RAIN_PUDDLES 0.7 // 0.0 no puddles ~ 1.0 puddles
 
