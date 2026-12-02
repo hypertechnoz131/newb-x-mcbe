@@ -105,7 +105,7 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
   vec3 sky = mix(skyCol.horizon, skyCol.horizonEdge, gradient1*df*df);
   sky = mix(skyCol.zenith, sky, gradient2*df);
 
-  sky *= 0.5+0.5*gradient2;
+  sky *= 0.9+0.1*gradient2;
   sky *= (1.0 + (2.0*mg8 + 7.0*mg8*mg8)*mask)*mix(1.0, mask, NL_SKY_VOID_DARKNESS);
 
   if (!isSkyPlane) {
@@ -114,6 +114,12 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
     source *= source;
     sky *= 1.0 + 15.0*source*(1.0-env.rainFactor);
   }
+
+  float sunCos = max(dot(env.sunDir, viewDir), 0.0);
+  float mieGlow = pow(sunCos, 6.0) * 0.65 + pow(sunCos, 32.0) * 1.4;
+  float scatterMask = (1.0 - 0.85 * env.rainFactor) * smoothstep(-0.25, 0.6, env.dayFactor);
+  vec3 scatterCol = mix(vec3(1.0, 0.42, 0.12), vec3(1.0, 0.85, 0.62), clamp(env.dayFactor, 0.0, 1.0));
+  sky += scatterCol * mieGlow * scatterMask * mask;
 
   #ifdef NL_RAINBOW
     if (!env.underwater) {
@@ -147,8 +153,12 @@ vec3 renderEndSky(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
   g *= g;
 
   vec3 sky = mix(zenithCol, horizonCol, f*f);
-  sky += (0.1*streaks + 2.0*g*g*g + h*h*h)*vec3(2.0,0.5,0.0);
-  sky += 0.25*streaks*spectrum(sin(2.0*viewDir.x*viewDir.y+t));
+  // Nocturne X End palette: deep violet glow with magenta highlights.
+  float magentaShift = 0.5 + 0.5*sin(2.0*viewDir.x*viewDir.y + t);
+  vec3 endGlow = mix(vec3(0.34, 0.035, 0.95), vec3(0.95, 0.045, 0.72), magentaShift);
+  sky += (0.1*streaks + 2.0*g*g*g + h*h*h)*endGlow;
+  // Replace the original rainbow/pink streak tint with controlled purple-magenta.
+  sky += 0.18*streaks*mix(vec3(0.30, 0.025, 0.88), vec3(0.82, 0.035, 0.68), magentaShift);
 
   return sky;
 }
