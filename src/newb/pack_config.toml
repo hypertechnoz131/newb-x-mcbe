@@ -1,4 +1,4 @@
-name = "Newb X Valorant"
+name = "Newb X Dazzle"
 version = [1, 0, 0]
 min_supported_mc_version = [1, 26, 60]
 description = '''
@@ -7,7 +7,7 @@ description = '''
 %v
 §3Custom Newb X source variant
 ''' # %w = patch warning, %v = version
-authors = ["HyperTechnoZ131,devendrn"]
+authors = ["HyperTechnoZ131","devendrn"]
 url = "https://newb-shader.devendrn.com/"
 uuid = "90227258-5876-0312-9218-8f675d7a2c41" # Use https://www.uuidgenerator.net/version4
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk","Sky", "Stars", "SunMoon", "Weather"]
