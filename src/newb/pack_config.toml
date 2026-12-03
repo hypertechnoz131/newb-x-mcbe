@@ -9,7 +9,7 @@ description = '''
 ''' # %w = patch warning, %v = version
 authors = ["HyperTechnoZ131,devendrn"]
 url = "https://newb-shader.devendrn.com/"
-uuid = "b0d2c2a8-5876-4931-9218-8f675d7a2c41" # Use https://www.uuidgenerator.net/version4
+uuid = "90227258-5876-0312-9218-8f675d7a2c41" # Use https://www.uuidgenerator.net/version4
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk","Sky", "Stars", "SunMoon", "Weather"]
 
 [info] 
